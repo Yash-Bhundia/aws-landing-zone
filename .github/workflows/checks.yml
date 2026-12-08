@@ -1,0 +1,30 @@
+name: Terraform checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Check formatting
+        run: terraform fmt -check -recursive
+
+      - name: Check the code is valid
+        run: |
+          terraform init -backend=false
+          terraform validate
+
+      - name: Security scan
+        run: pipx run checkov -d . --framework terraform --compact
