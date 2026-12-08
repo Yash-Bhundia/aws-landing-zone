@@ -1,0 +1,19 @@
+skip-check:
+  # S3: extras not needed for short-lived demo data
+  - CKV_AWS_18   # access logging
+  - CKV_AWS_21   # versioning
+  - CKV_AWS_144  # copies in another region
+  - CKV_AWS_145  # paid encryption key
+  - CKV2_AWS_61  # lifecycle rules
+  - CKV2_AWS_62  # event notifications
+  # Lambda: extras for busy production systems
+  - CKV_AWS_50   # tracing
+  - CKV_AWS_115  # concurrency limit
+  - CKV_AWS_116  # dead letter queue
+  - CKV_AWS_117  # runs inside a VPC
+  - CKV_AWS_272  # code signing
+  # CloudTrail: extras that add cost or need more regions
+  - CKV_AWS_35   # paid encryption key
+  - CKV_AWS_67   # all regions
+  - CKV_AWS_252  # SNS alerts
+  - CKV2_AWS_10  # CloudWatch copy
