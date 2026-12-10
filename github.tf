@@ -1,5 +1,5 @@
 locals {
-  repo = "Yash-Bhundia/aws-landing-zone"
+  repo = "Yash-Bhundia@186961408/aws-landing-zone@1488620071"
 }
 
 # Lets AWS trust sign-ins from GitHub Actions
