@@ -1,0 +1,7 @@
+# Add a team here to give it its own private network.
+# Each team needs a different /16 range.
+teams:
+  payments:
+    cidr: 10.10.0.0/16
+  analytics:
+    cidr: 10.20.0.0/16
