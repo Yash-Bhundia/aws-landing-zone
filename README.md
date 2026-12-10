@@ -48,6 +48,13 @@ flowchart LR
 
 \- \*\*Least privilege:\*\* the Lambda function can only change this project's buckets and write to its own log
 
+- **Self-service networks:** teams request a private network by adding themselves to `teams.yaml` in a pull request
+
+- **Automated deployment:** GitHub Actions previews changes on pull requests and builds them after merging
+
+- **No stored AWS keys:** GitHub signs in with OIDC, using a read-only role for previews and a deploy role that only the `main` branch can use
+
+- **Shared state:** Terraform state is kept in S3, with versioning and locking
 
 
 \## Files
@@ -70,40 +77,26 @@ flowchart LR
 
 | `.checkov.yaml` | Checks skipped for this demo, with notes |
 
+| `teams.yaml` | List of teams and their network ranges |
+
+| `teams.tf` | Builds a network for each team |
+
+| `github.tf` | Roles that let GitHub sign in to AWS |
+
+| `backend.tf` | Stores Terraform state in S3 |
 
 
-\## Run it yourself
 
+## Request a team network
 
+Add the team to `teams.yaml`, using a range that isn't already taken:
 
-You need Terraform, AWS CLI and an AWS account. The code uses the Stockholm region (`eu-north-1`).
-
-
-
-```bash
-
-aws login --region eu-north-1
-
-terraform init
-
-terraform plan
-
-terraform apply
-
+```yaml
+  marketing:
+    cidr: 10.30.0.0/16
 ```
 
-
-
-Delete everything when you're finished:
-
-
-
-```bash
-
-terraform destroy
-
-```
-
+Open a pull request. GitHub checks the code and previews the changes. After the pull request is merged, GitHub builds the network.
 
 
 \## Design decisions
@@ -124,7 +117,6 @@ terraform destroy
 
 \- Separate AWS accounts for each team
 
-\- Self-service environments requested through a pull request
 
 \- Slack alerts when a problem is fixed
 
