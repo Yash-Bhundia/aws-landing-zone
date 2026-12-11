@@ -9,6 +9,9 @@ terraform {
 
 provider "aws" {
   region = "eu-north-1"
+  default_tags {
+    tags = { Team = "platform", Project = "landing-zone" }
+  }
 }
 
 # Your private network
