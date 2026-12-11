@@ -1,5 +1,9 @@
 locals {
-  repo = "Yash-Bhundia@186961408/aws-landing-zone@1488620071"
+  # Repos that can sign in to AWS from GitHub Actions
+  repos = [
+    "Yash-Bhundia@186961408/aws-landing-zone@1488620071",
+    "Yash-Bhundia@186961408/aws-finops-engine@1492842360",
+  ]
 }
 
 # Lets AWS trust sign-ins from GitHub Actions
@@ -21,7 +25,7 @@ resource "aws_iam_role" "github_plan" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          "token.actions.githubusercontent.com:sub" = "repo:${local.repo}:pull_request"
+          "token.actions.githubusercontent.com:sub" = [for repo in local.repos : "repo:${repo}:pull_request"]
         }
       }
     }]
@@ -46,7 +50,7 @@ resource "aws_iam_role" "github_apply" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          "token.actions.githubusercontent.com:sub" = "repo:${local.repo}:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub" = [for repo in local.repos : "repo:${repo}:ref:refs/heads/main"]
         }
       }
     }]
