@@ -120,3 +120,7 @@ Open a pull request. GitHub checks the code and previews the changes. After the 
 
 \- Slack alerts when a problem is fixed
 
+
+## Related project
+
+[AWS FinOps Engine](https://github.com/Yash-Bhundia/aws-finops-engine) runs on this landing zone. It reuses the GitHub OIDC roles and state bucket, reports costs per team using the `Team` tags, finds waste, switches off idle servers and blocks over-budget changes.
