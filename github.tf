@@ -3,6 +3,7 @@ locals {
   repos = [
     "Yash-Bhundia@186961408/aws-landing-zone@1488620071",
     "Yash-Bhundia@186961408/aws-finops-engine@1492842360",
+    "Yash-Bhundia@186961408/aws-resilient-shop@1514080854",
   ]
 }
 
